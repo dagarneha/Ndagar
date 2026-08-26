@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Beginner-friendly data engineering guide with clear definitions, how to start working, a first project plan, and a 90-day roadmap." />
+  <meta name="description" content="A simple beginner guide to data engineering. Easy words, clear meanings, and steps to start from zero." />
   <title>Data Engineering Guide — Neha Dagar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,10 +21,10 @@
         <span class="logo-text">Neha Dagar</span>
       </a>
       <ul class="guide-nav-links">
-        <li><a href="#definitions">Definitions</a></li>
+        <li><a href="#definitions">Word list</a></li>
         <li><a href="#start">How to start</a></li>
         <li><a href="#first-project">First project</a></li>
-        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#roadmap">90-day plan</a></li>
       </ul>
       <a href="index.html#contact" class="nav-cta btn btn-primary" data-cursor="hover">
         <span class="btn-label">Let's Talk</span>
@@ -44,17 +44,17 @@
           Data Engineering Guide
         </p>
         <h1 class="guide-hero-title">
-          Build reliable data systems that move, shape, and serve truth at scale.
+          Learn what data engineering is — in simple words — and how to begin from zero.
         </h1>
         <p class="guide-hero-lead">
-          Plain-language definitions, how the job works day to day, and a step-by-step plan to start working in data engineering — even if you are brand new.
+          No experience needed. We explain every idea in everyday language, then show you what to learn and build first.
         </p>
         <div class="guide-hero-actions">
           <a href="#start" class="btn btn-primary" data-cursor="hover">
             <span class="btn-label">How to start</span>
           </a>
           <a href="#definitions" class="btn btn-ghost" data-cursor="hover">
-            <span class="btn-label">Key definitions</span>
+            <span class="btn-label">Simple word list</span>
           </a>
         </div>
       </div>
@@ -66,17 +66,17 @@
         <nav>
           <ul class="guide-toc-list" id="guide-toc">
             <li><a href="#fundamentals">What it is</a></li>
-            <li><a href="#definitions">Key definitions</a></li>
+            <li><a href="#definitions">Simple word list</a></li>
             <li><a href="#start">How to start</a></li>
             <li><a href="#first-project">First project</a></li>
-            <li><a href="#lifecycle">Data lifecycle</a></li>
-            <li><a href="#skills">Core skills</a></li>
-            <li><a href="#pipelines">Pipelines</a></li>
-            <li><a href="#storage">Storage &amp; compute</a></li>
-            <li><a href="#modeling">Data modeling</a></li>
-            <li><a href="#quality">Quality &amp; ops</a></li>
-            <li><a href="#tools">Tool map</a></li>
-            <li><a href="#roadmap">90-day roadmap</a></li>
+            <li><a href="#lifecycle">How data moves</a></li>
+            <li><a href="#skills">Skills to learn</a></li>
+            <li><a href="#pipelines">Moving data</a></li>
+            <li><a href="#storage">Where data lives</a></li>
+            <li><a href="#modeling">Organizing tables</a></li>
+            <li><a href="#quality">Keeping data correct</a></li>
+            <li><a href="#tools">Tools</a></li>
+            <li><a href="#roadmap">90-day plan</a></li>
             <li><a href="#checklist">Checklist</a></li>
           </ul>
         </nav>
@@ -85,271 +85,278 @@
       <article class="guide-content">
         <section class="guide-section guide-reveal" id="fundamentals">
           <p class="guide-section-kicker">Chapter 01</p>
-          <h2>What data engineering is</h2>
+          <h2>What is data engineering?</h2>
           <p class="guide-lede">
-            <strong>Data engineering</strong> is the practice of building and running systems that move data from where it is created to where people and products need it — clean, on time, and trustworthy.
+            <strong>Data engineering</strong> means building the systems that collect information, clean it, and put it where people can use it.
           </p>
           <p>
-            Think of a company as full of raw signals: app databases, payment logs, CRM tools, spreadsheets, IoT devices, marketing platforms. Nobody can answer “How many paying customers renewed last month?” until someone extracts that data, cleans it, joins it, stores it in a place built for analysis, and keeps that process running every day.
+            Imagine a shop. Every sale, every customer signup, and every website click creates information. That information is called <strong>data</strong>.
           </p>
           <p>
-            That “someone” is the data engineer. Analysts and scientists use the finished tables. Product and leadership make decisions from them. Machine learning teams train models on them. Data engineering is the plumbing and the power plant underneath.
+            The boss asks: “How many customers bought something last month?” Someone has to gather those records, fix mistakes, combine them, and make a clear report. The person who builds and runs that process is a <strong>data engineer</strong>.
           </p>
-          <h3>Data engineer vs nearby roles</h3>
+          <p>
+            In simple words: data engineers are like plumbers for information. They make sure the right data flows to the right place, on time, without leaks.
+          </p>
+          <h3>Different jobs (easy comparison)</h3>
           <div class="guide-table-wrap">
             <table class="guide-table">
               <thead>
                 <tr>
-                  <th>Role</th>
-                  <th>Main question they answer</th>
-                  <th>Typical output</th>
+                  <th>Job</th>
+                  <th>What they do</th>
+                  <th>Simple example</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><strong>Data engineer</strong></td>
-                  <td>How do we get correct data here reliably?</td>
-                  <td>Pipelines, warehouses, models, tests, alerts</td>
+                  <td>Moves and prepares data every day</td>
+                  <td>Builds the pipes that bring sales data into one place</td>
                 </tr>
                 <tr>
                   <td><strong>Data analyst</strong></td>
-                  <td>What does the data say?</td>
-                  <td>Dashboards, SQL reports, insights</td>
+                  <td>Looks at ready data and finds answers</td>
+                  <td>Makes a chart of monthly sales</td>
                 </tr>
                 <tr>
                   <td><strong>Analytics engineer</strong></td>
-                  <td>How do we model warehouse data for the business?</td>
-                  <td>dbt models, metrics layers, docs</td>
+                  <td>Shapes data so analysts can use it easily</td>
+                  <td>Creates clean “sales by day” tables</td>
                 </tr>
                 <tr>
-                  <td><strong>Data scientist / ML eng</strong></td>
-                  <td>What will happen / what should we do?</td>
-                  <td>Models, experiments, predictions</td>
+                  <td><strong>Data scientist</strong></td>
+                  <td>Predicts or finds deeper patterns</td>
+                  <td>Guesses which customers may leave next month</td>
                 </tr>
                 <tr>
                   <td><strong>Software engineer</strong></td>
-                  <td>How do we build the product?</td>
-                  <td>Apps, APIs, services (often the data source)</td>
+                  <td>Builds apps and websites</td>
+                  <td>Builds the shop app that creates the sales data</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <h3>What you own day to day</h3>
+          <h3>What a data engineer does each day</h3>
           <ul>
-            <li><strong>Ingestion</strong> — pull or receive data from sources (databases, APIs, files, streams)</li>
-            <li><strong>Transformation</strong> — clean, join, aggregate, and apply business rules</li>
-            <li><strong>Serving</strong> — put curated tables where BI tools, apps, or ML can use them</li>
-            <li><strong>Reliability</strong> — monitoring, retries, backfills, lineage, cost, and access control</li>
+            <li><strong>Collect data</strong> — get it from apps, files, or websites</li>
+            <li><strong>Clean data</strong> — fix wrong values, remove duplicates, make formats match</li>
+            <li><strong>Store data</strong> — save it in a place built for reports</li>
+            <li><strong>Keep it working</strong> — check jobs, fix failures, warn people when data is late</li>
           </ul>
           <div class="guide-callout">
-            <p><strong>North star:</strong> Prefer boring, observable pipelines over clever ones. Correctness and recoverability beat novelty.</p>
+            <p><strong>Remember:</strong> Simple and reliable is better than fancy and broken.</p>
           </div>
         </section>
 
         <section class="guide-section guide-reveal" id="definitions">
           <p class="guide-section-kicker">Chapter 02</p>
-          <h2>Key definitions (learn these first)</h2>
+          <h2>Simple word list</h2>
           <p class="guide-lede">
-            If these words feel fuzzy, start here. Every later chapter uses them.
+            Read this like a dictionary. If a word feels new, come back here.
           </p>
 
-          <h3>Core ideas</h3>
+          <h3>Basic ideas</h3>
           <dl class="guide-defs">
+            <dt>Data</dt>
+            <dd>Information stored on a computer. Example: a customer name, a price, a date.</dd>
+
+            <dt>Table</dt>
+            <dd>Data arranged in rows and columns, like an Excel sheet. Example: a “customers” table.</dd>
+
+            <dt>Row</dt>
+            <dd>One line in a table. In a customers table, one row = one customer.</dd>
+
+            <dt>Column</dt>
+            <dd>One type of information in a table, like “email” or “order date.”</dd>
+
             <dt>Dataset</dt>
-            <dd>A named collection of related data — usually a table, file set, or stream topic — that answers one kind of question (for example, “daily orders”).</dd>
+            <dd>A group of related data you use together, often one table or a set of files.</dd>
 
             <dt>Schema</dt>
-            <dd>The structure of a dataset: column names, data types (string, number, date), and rules like “order_id must be unique.”</dd>
-
-            <dt>Record / row</dt>
-            <dd>One instance in a dataset. In a customers table, one row is one customer.</dd>
+            <dd>The plan for a table: column names and what kind of value each column holds (text, number, date).</dd>
 
             <dt>Grain</dt>
-            <dd>What one row represents. Example: “one row per order” vs “one row per order line item.” Wrong grain causes wrong totals.</dd>
+            <dd>What one row means. Example: “one row per order” is different from “one row per product inside an order.”</dd>
 
             <dt>Primary key</dt>
-            <dd>A column (or set of columns) that uniquely identifies each row, such as <code>order_id</code>.</dd>
+            <dd>A special column that uniquely names each row, like an order number that never repeats.</dd>
 
             <dt>Foreign key</dt>
-            <dd>A column that points to a primary key in another table, such as <code>customer_id</code> on orders pointing to customers.</dd>
+            <dd>A column that points to a row in another table, like <code>customer_id</code> on an orders table.</dd>
 
             <dt>Source of truth</dt>
-            <dd>The system where a fact is created and owned. The CRM is often the source of truth for “customer email,” not the warehouse copy.</dd>
+            <dd>The original system that owns a fact. Example: the app where the customer first signed up.</dd>
           </dl>
 
-          <h3>How data moves</h3>
+          <h3>Moving data</h3>
           <dl class="guide-defs">
             <dt>Pipeline</dt>
-            <dd>An automated process that takes data from A to B on a schedule or when events arrive. It has inputs, transforms, outputs, and a failure plan.</dd>
+            <dd>An automatic process that takes data from place A, changes it if needed, and puts it in place B. Like a factory line for data.</dd>
 
-            <dt>Batch processing</dt>
-            <dd>Moving data in chunks on a schedule (hourly, daily). Most company reporting still runs this way.</dd>
+            <dt>Batch</dt>
+            <dd>Moving data in chunks on a schedule, such as once an hour or once a day.</dd>
 
             <dt>Streaming</dt>
-            <dd>Processing data continuously as events happen (clicks, payments, sensor readings), often within seconds or minutes.</dd>
+            <dd>Moving data almost right away as events happen, like each click or payment.</dd>
 
-            <dt>ETL (Extract, Transform, Load)</dt>
-            <dd>Pull data out → clean/reshape it → load the finished result into a destination. Transform happens before the warehouse.</dd>
+            <dt>ETL</dt>
+            <dd>Means Extract, Transform, Load: take data out → clean/change it → save the finished result.</dd>
 
-            <dt>ELT (Extract, Load, Transform)</dt>
-            <dd>Pull data out → load raw into the warehouse/lake → transform with SQL/dbt inside. Common in modern cloud stacks.</dd>
+            <dt>ELT</dt>
+            <dd>Means Extract, Load, Transform: take data out → save raw copy first → clean/change it afterward.</dd>
 
             <dt>Ingestion</dt>
-            <dd>The act of bringing data into your platform from outside systems.</dd>
+            <dd>The step of bringing data into your system from outside.</dd>
 
-            <dt>CDC (Change Data Capture)</dt>
-            <dd>A method that reads database change logs so you sync inserts/updates/deletes without full table dumps.</dd>
+            <dt>CDC</dt>
+            <dd>Short for Change Data Capture. A way to copy only what changed in a database, instead of copying everything every time.</dd>
 
             <dt>Idempotent</dt>
-            <dd>Safe to run again. Re-running yesterday’s job should not create duplicate rows or corrupt totals.</dd>
+            <dd>Safe to run again. If the job runs twice, you should not get double numbers.</dd>
 
             <dt>Backfill</dt>
-            <dd>Reprocessing historical dates after a bug fix or a new column is added.</dd>
+            <dd>Re-running old dates after you fix a bug or add a new column.</dd>
           </dl>
 
-          <h3>Where data lives</h3>
+          <h3>Where data is kept</h3>
           <dl class="guide-defs">
-            <dt>OLTP database</dt>
-            <dd>Operational database for apps (orders, logins). Optimized for many small reads/writes. Examples: PostgreSQL, MySQL.</dd>
+            <dt>Database (OLTP)</dt>
+            <dd>The database behind an app. Built for many small reads and writes, like creating an order.</dd>
 
             <dt>Data warehouse</dt>
-            <dd>Analytical store optimized for large scans and SQL reporting. Examples: BigQuery, Snowflake, Redshift.</dd>
+            <dd>A special database built for reports and big questions, not for running the app itself.</dd>
 
             <dt>Data lake</dt>
-            <dd>Large store of files (often on cloud object storage) in open formats like Parquet. Flexible and cheap; needs strong governance.</dd>
+            <dd>A large storage place for many files of data (often cheap cloud storage).</dd>
 
             <dt>Lakehouse</dt>
-            <dd>Lake storage plus warehouse-like features (transactions, time travel, SQL). Examples: Databricks, Iceberg/Delta tables.</dd>
+            <dd>A mix: lake-style storage with warehouse-style features for safer tables and SQL.</dd>
 
-            <dt>Mart / gold table</dt>
-            <dd>A business-ready table built for a use case (finance revenue, marketing funnels).</dd>
+            <dt>Mart (or gold table)</dt>
+            <dd>A finished table made for a business question, like “daily revenue.”</dd>
           </dl>
 
-          <h3>Quality and operations</h3>
+          <h3>Keeping data healthy</h3>
           <dl class="guide-defs">
             <dt>Data quality</dt>
-            <dd>Whether data is complete, accurate, timely, unique where required, and consistent with agreed rules.</dd>
+            <dd>How correct, complete, and useful the data is.</dd>
 
             <dt>Freshness</dt>
-            <dd>How up to date a dataset is. “Orders table is 2 hours stale” is a freshness problem.</dd>
+            <dd>How up to date the data is. “Last updated 2 days ago” may be too old for some reports.</dd>
 
             <dt>Lineage</dt>
-            <dd>The map of where data came from and which transforms created it. Used for debugging and impact analysis.</dd>
+            <dd>The map of where data came from and what steps changed it.</dd>
 
             <dt>Orchestration</dt>
-            <dd>Scheduling and dependency management for jobs (run B only after A succeeds). Tools: Airflow, Dagster, Prefect.</dd>
+            <dd>Scheduling jobs in the right order. Example: clean data only after download finishes.</dd>
 
-            <dt>SLA (Service Level Agreement)</dt>
-            <dd>A promise such as “finance dashboard data is ready by 8:00 AM daily.”</dd>
+            <dt>SLA</dt>
+            <dd>A promise about timing or quality. Example: “Sales report data is ready by 8 AM.”</dd>
 
             <dt>Data contract</dt>
-            <dd>An agreement between producers and consumers about schema, meaning, and quality expectations.</dd>
+            <dd>An agreement about what the data should look like and mean, so teams do not break each other’s work.</dd>
           </dl>
         </section>
 
         <section class="guide-section guide-reveal" id="start">
           <p class="guide-section-kicker">Chapter 03</p>
-          <h2>How to start working in data engineering</h2>
+          <h2>How to start (from zero)</h2>
           <p class="guide-lede">
-            You do not need a perfect stack on day one. You need SQL, one small end-to-end project, and the habit of making pipelines reliable.
+            You do not need to know everything. Start small. Learn a little SQL. Build one tiny project. Repeat.
           </p>
 
-          <h3>Who this path fits</h3>
+          <h3>Who can start</h3>
           <ul>
-            <li>Students or career switchers with little data experience</li>
-            <li>Analysts who already write SQL and want to build pipelines</li>
-            <li>Software developers who want to move into data platforms</li>
+            <li>Complete beginners</li>
+            <li>Students</li>
+            <li>People who use Excel and want a tech career</li>
+            <li>Coders who want to work with data</li>
           </ul>
 
-          <h3>Prerequisites (1–2 weeks if new)</h3>
+          <h3>Learn these first (1–2 weeks)</h3>
           <ul>
-            <li><strong>Basic SQL</strong> — <code>SELECT</code>, <code>WHERE</code>, <code>JOIN</code>, <code>GROUP BY</code>, simple window functions</li>
-            <li><strong>Basic Python</strong> — read a CSV/JSON, call an API, write a file, use functions</li>
-            <li><strong>Git</strong> — clone, commit, push, open a pull request</li>
-            <li><strong>Comfort with the terminal</strong> — navigate folders, run scripts, read error messages</li>
+            <li><strong>SQL</strong> — the language used to ask questions from tables</li>
+            <li><strong>Python basics</strong> — enough to read a file and save a clean copy</li>
+            <li><strong>Git</strong> — save and share your code on GitHub</li>
+            <li><strong>Computer basics</strong> — open a terminal, run a script, read an error message</li>
           </ul>
           <div class="guide-callout">
-            <p><strong>If you only learn one thing first:</strong> SQL. Most junior DE interviews and day-one tasks are SQL-heavy.</p>
+            <p><strong>If you learn only one thing first:</strong> learn SQL. It is the most useful skill for beginners.</p>
           </div>
 
-          <h3>Step-by-step: your first 30 days</h3>
+          <h3>Your first 30 days, step by step</h3>
           <ol class="guide-steps">
             <li>
-              <h3>Set up a free practice environment</h3>
-              <p>Pick one path and stick to it:</p>
+              <h3>Set up simple tools</h3>
+              <p>Install a code editor (VS Code or Cursor). Install Python. Create a free GitHub account. Use a free practice database such as SQLite, DuckDB, or BigQuery’s free tier.</p>
+            </li>
+            <li>
+              <h3>Practice SQL every day</h3>
+              <p>Use a free public dataset. Learn to answer simple questions:</p>
               <ul>
-                <li><strong>Easiest:</strong> DuckDB or SQLite locally + VS Code / Cursor</li>
-                <li><strong>Cloud practice:</strong> free tiers of BigQuery or Snowflake trial</li>
-                <li><strong>Python:</strong> install Python 3, create a virtual environment, learn <code>pandas</code> lightly (for exploration, not as your forever transform engine)</li>
+                <li>How many orders happened each day?</li>
+                <li>Who are the top customers?</li>
+                <li>What is monthly revenue?</li>
               </ul>
             </li>
             <li>
-              <h3>Learn SQL with a public dataset</h3>
-              <p>Use something free (e.g. NYC taxi, Kaggle CSV, or a sample ecommerce schema). Practice until you can answer:</p>
-              <ul>
-                <li>How many orders per day?</li>
-                <li>Top 10 customers by revenue?</li>
-                <li>Month-over-month growth?</li>
-                <li>First order date per customer (window functions)?</li>
-              </ul>
+              <h3>Build one small automatic process</h3>
+              <p>Write a short Python script that downloads a CSV file (or calls a free API), saves a raw copy, cleans a few columns, and saves a clean table. That is your first pipeline.</p>
             </li>
             <li>
-              <h3>Build one tiny pipeline by hand</h3>
-              <p>Write a Python script that: downloads a CSV or hits a public API → saves a raw file → cleans columns → writes a “clean” table/file → prints a row count. Schedule it with cron or a simple orchestrator later.</p>
+              <h3>Add simple checks</h3>
+              <p>Check that important columns are not empty. Check that IDs are unique. Write a short README that explains how to run your project.</p>
             </li>
             <li>
-              <h3>Add tests and docs</h3>
-              <p>Check nulls on keys, uniqueness, and expected row counts. Write a short README: source, grain, schedule, owner, how to rerun.</p>
+              <h3>Put it on GitHub</h3>
+              <p>Share your project so other people (and hiring managers) can see it.</p>
             </li>
             <li>
-              <h3>Publish your work</h3>
-              <p>Put the project on GitHub with a clear README, sample output, and a diagram of the pipeline. This becomes your portfolio proof.</p>
-            </li>
-            <li>
-              <h3>Talk like a data engineer</h3>
-              <p>Practice explaining: grain, freshness, failure mode, and how you would backfill. That language matters in interviews and standups.</p>
+              <h3>Practice explaining your work</h3>
+              <p>In plain words, say: where the data came from, what one row means, how often it updates, and what happens if the job fails.</p>
             </li>
           </ol>
 
-          <h3>What “working in data engineering” looks like on a real team</h3>
+          <h3>What the job feels like</h3>
           <ul>
-            <li>Morning: check failed jobs / freshness alerts</li>
-            <li>Build or fix an ingestion or transform</li>
-            <li>Review a teammate’s SQL/dbt PR</li>
-            <li>Meet with an analyst or product owner about a new metric definition</li>
-            <li>Document lineage and on-call notes for the next person</li>
+            <li>Check if last night’s jobs succeeded</li>
+            <li>Fix a broken data load</li>
+            <li>Write or review SQL</li>
+            <li>Talk with analysts about what a number should mean</li>
+            <li>Write notes so the next person can understand the system</li>
           </ul>
 
-          <h3>Common entry routes</h3>
+          <h3>Ways people enter the field</h3>
           <div class="guide-table-wrap">
             <table class="guide-table">
               <thead>
                 <tr>
-                  <th>Starting point</th>
-                  <th>Bridge into DE</th>
-                  <th>First target role</th>
+                  <th>You are now</th>
+                  <th>Do this next</th>
+                  <th>First job target</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>No experience</td>
-                  <td>SQL + one GitHub pipeline project</td>
-                  <td>Junior data engineer / DE intern</td>
+                  <td>Complete beginner</td>
+                  <td>SQL + one GitHub project</td>
+                  <td>Junior data engineer or intern</td>
                 </tr>
                 <tr>
-                  <td>Data analyst</td>
-                  <td>Learn dbt, orchestration, testing, incremental models</td>
-                  <td>Analytics engineer → DE</td>
+                  <td>Excel / analyst person</td>
+                  <td>Learn SQL deeply, then dbt and scheduling</td>
+                  <td>Analytics engineer, then data engineer</td>
                 </tr>
                 <tr>
-                  <td>Backend developer</td>
-                  <td>Learn warehouses, batch design, data modeling</td>
-                  <td>Data platform / DE</td>
+                  <td>Software developer</td>
+                  <td>Learn warehouses and data modeling</td>
+                  <td>Data engineer / data platform</td>
                 </tr>
                 <tr>
                   <td>Student</td>
-                  <td>Internship + public project + SQL drills</td>
-                  <td>Intern / graduate DE</td>
+                  <td>Internship + public project</td>
+                  <td>Intern or graduate data role</td>
                 </tr>
               </tbody>
             </table>
@@ -358,349 +365,346 @@
 
         <section class="guide-section guide-reveal" id="first-project">
           <p class="guide-section-kicker">Chapter 04</p>
-          <h2>Your first project (do this exactly)</h2>
+          <h2>Your first project</h2>
           <p class="guide-lede">
-            Build a mini “company data platform” for a public dataset. Keep scope small enough to finish in 1–2 weeks.
+            Build a tiny practice system with a free public dataset. Finish it in about 1–2 weeks.
           </p>
 
-          <h3>Project brief</h3>
+          <h3>Project goal</h3>
           <ul>
-            <li><strong>Goal:</strong> Daily-ready tables for orders/customers (or trips/zones) that an analyst could query</li>
-            <li><strong>Must include:</strong> raw landing zone, cleaned tables, one business mart, tests, README</li>
-            <li><strong>Nice to have:</strong> simple schedule + failure log</li>
+            <li>Download raw data</li>
+            <li>Save an untouched raw copy</li>
+            <li>Make clean tables</li>
+            <li>Make one report table (example: sales by day)</li>
+            <li>Add a few quality checks</li>
+            <li>Write a README that explains everything</li>
           </ul>
 
-          <h3>Suggested folder layout</h3>
+          <h3>Simple folder plan</h3>
           <div class="guide-example">
-            <p>Keep raw data immutable. Only write curated outputs to <code>marts/</code>.</p>
-            <pre>my-de-project/
+            <p>Never edit files inside <code>raw</code> after download. Keep the original safe.</p>
+            <pre>my-first-data-project/
   README.md
-  data/raw/          # never edit after download
-  data/clean/
-  sql/               # transform queries
-  scripts/ingest.py
-  scripts/transform.py
-  tests/test_quality.py</pre>
+  data/raw/          # original files
+  data/clean/        # cleaned files/tables
+  sql/               # SQL questions and transforms
+  scripts/download.py
+  scripts/clean.py
+  tests/checks.py</pre>
           </div>
 
-          <h3>Minimum SQL you should ship</h3>
+          <h3>Example SQL (easy)</h3>
           <div class="guide-example">
-            <p>Example mart idea: revenue by day.</p>
+            <p>This makes a simple daily sales summary:</p>
             <pre>SELECT
-  order_date::date AS order_day,
-  COUNT(*) AS orders,
-  SUM(amount) AS revenue
-FROM clean.orders
-GROUP BY 1
-ORDER BY 1;</pre>
+  order_date,
+  COUNT(*) AS number_of_orders,
+  SUM(amount) AS total_sales
+FROM clean_orders
+GROUP BY order_date
+ORDER BY order_date;</pre>
           </div>
 
-          <h3>Definition of done</h3>
+          <h3>When is the project finished?</h3>
           <ol>
-            <li>Someone else can clone the repo and reproduce your tables</li>
-            <li>You can explain the grain of every table in one sentence</li>
-            <li>Re-running the job does not duplicate rows</li>
-            <li>At least three automated quality checks pass</li>
-            <li>README shows architecture, how to run, and known limitations</li>
+            <li>Another person can follow your README and run it</li>
+            <li>You can say what one row means in every table</li>
+            <li>Running the job twice does not create duplicate rows</li>
+            <li>At least three checks pass</li>
+            <li>You wrote what still needs improvement</li>
           </ol>
 
           <div class="guide-callout">
-            <p><strong>Portfolio tip:</strong> One finished, reliable project beats five half-finished notebooks.</p>
+            <p><strong>Tip:</strong> One finished small project is better than many unfinished ones.</p>
           </div>
         </section>
 
         <section class="guide-section guide-reveal" id="lifecycle">
           <p class="guide-section-kicker">Chapter 05</p>
-          <h2>The data lifecycle</h2>
+          <h2>How data moves (from start to finish)</h2>
           <p class="guide-lede">
-            Every dataset travels a path from source to decision. Map that path before you write code.
+            Data usually follows four steps. Draw these steps before you write code.
           </p>
           <div class="guide-flow" role="list">
             <div class="guide-flow-step" role="listitem">
               <span class="guide-flow-num">1</span>
-              <h3>Source</h3>
-              <p>Apps, SaaS, IoT, logs, partners</p>
+              <h3>Create</h3>
+              <p>Apps, forms, files, sensors</p>
             </div>
             <div class="guide-flow-step" role="listitem">
               <span class="guide-flow-num">2</span>
-              <h3>Land</h3>
-              <p>Raw zone / bronze — keep fidelity</p>
+              <h3>Collect</h3>
+              <p>Save a raw copy first</p>
             </div>
             <div class="guide-flow-step" role="listitem">
               <span class="guide-flow-num">3</span>
-              <h3>Shape</h3>
-              <p>Clean, model, test — silver/gold</p>
+              <h3>Clean</h3>
+              <p>Fix and organize the data</p>
             </div>
             <div class="guide-flow-step" role="listitem">
               <span class="guide-flow-num">4</span>
-              <h3>Serve</h3>
-              <p>BI, apps, ML, activations</p>
+              <h3>Use</h3>
+              <p>Reports, apps, predictions</p>
             </div>
           </div>
-          <h3>What each stage means</h3>
+          <h3>What each step means</h3>
           <dl class="guide-defs">
-            <dt>Source</dt>
-            <dd>Where the data is born. Prefer reading from APIs, exports, or CDC rather than manually copied spreadsheets when you can.</dd>
-            <dt>Land (bronze / raw)</dt>
-            <dd>Store data as close to original as possible. Do not “fix” broken values here — preserve evidence for debugging.</dd>
-            <dt>Shape (silver / gold)</dt>
-            <dd>Clean types, deduplicate, join, and apply business definitions until tables are safe for consumers.</dd>
-            <dt>Serve</dt>
-            <dd>Expose curated datasets to dashboards, reverse ETL tools, APIs, or feature stores.</dd>
+            <dt>Create</dt>
+            <dd>Data is born in another system (shop app, CRM, website logs).</dd>
+            <dt>Collect</dt>
+            <dd>You copy it into your world. Keep the raw copy unchanged so you can debug later.</dd>
+            <dt>Clean</dt>
+            <dd>You fix types, remove bad rows, join tables, and create business-ready tables.</dd>
+            <dt>Use</dt>
+            <dd>People and tools read the clean tables for charts, decisions, or machine learning.</dd>
           </dl>
-          <h3>Questions to ask at each stage</h3>
+          <h3>Ask these questions</h3>
           <ol>
-            <li>Who owns the source of truth, and how often does it change?</li>
-            <li>What latency does the consumer actually need?</li>
-            <li>What happens when yesterday’s job fails — and the day before that?</li>
-            <li>Can you explain a row’s journey (lineage) in under a minute?</li>
+            <li>Where does this data come from?</li>
+            <li>How fresh does it need to be?</li>
+            <li>What if yesterday’s job fails?</li>
+            <li>Can I explain how one number was made?</li>
           </ol>
         </section>
 
         <section class="guide-section guide-reveal" id="skills">
           <p class="guide-section-kicker">Chapter 06</p>
-          <h2>Core skills</h2>
+          <h2>Skills to learn</h2>
           <p class="guide-lede">
-            Depth in a few fundamentals beats shallow familiarity with every tool logo. Learn in this order: SQL → Python scripting → modeling → one warehouse → one orchestrator.
+            Do not try to learn every tool at once. Learn in this order: SQL → Python → organizing tables → one warehouse → one scheduler.
           </p>
           <div class="guide-tracks">
             <div class="guide-track">
               <div class="guide-track-head">
-                <h3>Foundations</h3>
-                <span class="guide-track-level">Must have</span>
+                <h3>Must learn</h3>
+                <span class="guide-track-level">Start here</span>
               </div>
               <ul>
-                <li><strong>SQL</strong> — joins, window functions, CTEs, <code>GROUP BY</code>, basic query plans</li>
-                <li><strong>Python</strong> — scripting, virtualenvs, reading APIs/files, light testing</li>
-                <li><strong>Linux &amp; Git</strong> — shells, permissions, PRs, CI basics</li>
-                <li><strong>Data modeling</strong> — keys, grain, facts vs dimensions</li>
+                <li><strong>SQL</strong> — ask questions from tables</li>
+                <li><strong>Python</strong> — download files, clean data, glue steps together</li>
+                <li><strong>Git</strong> — save your work and share it</li>
+                <li><strong>Table design basics</strong> — keys and what one row means</li>
               </ul>
             </div>
             <div class="guide-track">
               <div class="guide-track-head">
-                <h3>Platform</h3>
-                <span class="guide-track-level">Strong next</span>
+                <h3>Learn next</h3>
+                <span class="guide-track-level">After basics</span>
               </div>
               <ul>
-                <li><strong>Cloud storage</strong> — S3/GCS/Azure Blob folders and lifecycle</li>
-                <li><strong>Warehouses</strong> — BigQuery, Snowflake, Redshift, or Databricks SQL</li>
-                <li><strong>Orchestration</strong> — Airflow, Dagster, Prefect, or cloud schedulers</li>
-                <li><strong>Containers</strong> — Docker so jobs run the same everywhere</li>
+                <li><strong>Cloud storage</strong> — saving files in places like S3 or Google Cloud Storage</li>
+                <li><strong>Warehouse</strong> — BigQuery, Snowflake, or similar</li>
+                <li><strong>Scheduler</strong> — run jobs every night automatically</li>
+                <li><strong>Docker basics</strong> — run the same code the same way on any computer</li>
               </ul>
             </div>
             <div class="guide-track">
               <div class="guide-track-head">
-                <h3>Scale &amp; streams</h3>
-                <span class="guide-track-level">When needed</span>
+                <h3>Later</h3>
+                <span class="guide-track-level">When you need it</span>
               </div>
               <ul>
-                <li><strong>Spark / Flink</strong> — large batch and stream processing</li>
-                <li><strong>Kafka / PubSub</strong> — event backbones and CDC</li>
-                <li><strong>dbt</strong> — SQL transforms, tests, docs as code</li>
-                <li><strong>Observability</strong> — metrics, alerts, data contracts</li>
+                <li><strong>Spark</strong> — for very large data</li>
+                <li><strong>Kafka</strong> — for fast event streams</li>
+                <li><strong>dbt</strong> — write data transforms as tested SQL projects</li>
+                <li><strong>Monitoring</strong> — alerts when data is late or wrong</li>
               </ul>
             </div>
           </div>
-          <h3>Skill definitions beginners confuse</h3>
+          <h3>Two beginner confusions</h3>
           <dl class="guide-defs">
-            <dt>SQL vs Python in DE</dt>
-            <dd>Use SQL for set-based transforms inside the warehouse. Use Python for ingestion, orchestration glue, APIs, and complex non-SQL logic.</dd>
-            <dt>Analytics engineering</dt>
-            <dd>A specialty focused on warehouse modeling (often dbt), metrics definitions, and analyst-facing tables. Overlaps heavily with modern DE.</dd>
-            <dt>DevOps for data</dt>
-            <dd>CI for SQL/models, infrastructure as code, secrets, environments (dev/stage/prod), and deployment of pipelines.</dd>
+            <dt>SQL or Python?</dt>
+            <dd>Use SQL to shape tables. Use Python to fetch data and connect steps. Beginners need both, but SQL comes first.</dd>
+            <dt>Do I need machine learning?</dt>
+            <dd>No. Data engineering is mostly about reliable data movement and clean tables. ML is a different path.</dd>
           </dl>
         </section>
 
         <section class="guide-section guide-reveal" id="pipelines">
           <p class="guide-section-kicker">Chapter 07</p>
-          <h2>Pipelines: ETL, ELT, and streams</h2>
+          <h2>Moving data (pipelines)</h2>
           <p class="guide-lede">
-            A <strong>pipeline</strong> is a contract: inputs, transforms, outputs, schedule, and failure behavior. If you cannot name those five pieces, the pipeline is not finished.
+            A pipeline is just an automatic recipe: take data from here, change it, put it there, and do that on a schedule.
           </p>
           <dl class="guide-defs">
             <dt>Extract</dt>
-            <dd>Read data from a source system (API pull, DB query, file download, stream consume).</dd>
+            <dd>Take data out of a source (download a file, call an API, read a database).</dd>
             <dt>Transform</dt>
-            <dd>Change shape or meaning: cast types, filter bad rows, join tables, calculate metrics.</dd>
+            <dd>Change the data (clean, join, calculate).</dd>
             <dt>Load</dt>
-            <dd>Write results to a destination table, file zone, or serving system.</dd>
+            <dd>Save the result in the destination.</dd>
           </dl>
           <div class="guide-table-wrap">
             <table class="guide-table">
               <thead>
                 <tr>
-                  <th>Pattern</th>
-                  <th>Definition</th>
-                  <th>When it fits</th>
-                  <th>Watch-outs</th>
+                  <th>Style</th>
+                  <th>In simple words</th>
+                  <th>Good when</th>
+                  <th>Watch out</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><strong>ETL</strong></td>
-                  <td>Transform before loading to the warehouse</td>
-                  <td>Limited warehouse compute; sensitive cleaning at edge</td>
-                  <td>Harder to reprocess; logic lives outside the warehouse</td>
+                  <td>Clean first, then save</td>
+                  <td>You want finished data before loading</td>
+                  <td>Harder to replay old raw data</td>
                 </tr>
                 <tr>
                   <td><strong>ELT</strong></td>
-                  <td>Load raw first, transform in SQL/dbt</td>
-                  <td>Modern warehouses; keep raw landings</td>
-                  <td>Cost spikes; need discipline on raw retention and tests</td>
+                  <td>Save raw first, then clean</td>
+                  <td>Modern warehouses and cloud tools</td>
+                  <td>You must manage raw storage and costs</td>
                 </tr>
                 <tr>
                   <td><strong>Streaming</strong></td>
-                  <td>Process events continuously</td>
-                  <td>Sub-minute freshness; CDC; event products</td>
-                  <td>Ordering, exactly-once, late data, ops complexity</td>
+                  <td>Handle events right away</td>
+                  <td>You need almost live data</td>
+                  <td>More complex to run and debug</td>
                 </tr>
                 <tr>
                   <td><strong>Micro-batch</strong></td>
                   <td>Small batches every few minutes</td>
-                  <td>Near-real-time without full stream ops</td>
-                  <td>Still need idempotency and watermark strategy</td>
+                  <td>Near-live needs, simpler than full streaming</td>
+                  <td>Still needs careful reruns</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <h3>Design rules that save weekends</h3>
+          <h3>Rules that protect you</h3>
           <ul>
-            <li><strong>Idempotent writes</strong> — rerunning a day should not duplicate rows</li>
-            <li><strong>Incremental by default</strong> — full reloads are the exception</li>
-            <li><strong>Separate raw from curated</strong> — never mutate the landing zone</li>
-            <li><strong>Fail loud, recover clear</strong> — alerts with runbook links beat silent drift</li>
+            <li><strong>Safe to rerun</strong> — running twice should not double the numbers</li>
+            <li><strong>Load only new data when possible</strong> — full reloads are slow</li>
+            <li><strong>Keep raw data untouched</strong> — always keep the original copy</li>
+            <li><strong>Fail loudly</strong> — if something breaks, people should know quickly</li>
           </ul>
         </section>
 
         <section class="guide-section guide-reveal" id="storage">
           <p class="guide-section-kicker">Chapter 08</p>
-          <h2>Storage and compute</h2>
+          <h2>Where data lives</h2>
           <p class="guide-lede">
-            Choose systems by access pattern: transactional apps, analytical scans, or mixed lakehouse workloads.
+            Different systems are good at different jobs. Apps and reports usually need different homes for data.
           </p>
           <dl class="guide-defs">
             <dt>Storage</dt>
-            <dd>Where bytes live long-term (disk, object storage, database files).</dd>
+            <dd>The place where data is saved.</dd>
             <dt>Compute</dt>
-            <dd>The engines that read and process those bytes (warehouse slots, Spark clusters, query engines).</dd>
-            <dt>Separation of storage and compute</dt>
-            <dd>Modern cloud pattern: keep data in cheap storage and turn compute on only when querying or transforming.</dd>
+            <dd>The engine that reads and processes the data.</dd>
           </dl>
-          <h3>Quick mental model</h3>
+          <h3>Simple map</h3>
           <ul>
-            <li><strong>OLTP databases</strong> — row-oriented, transactional, source of operational truth</li>
-            <li><strong>Data warehouses</strong> — columnar, SQL analytics, governed marts</li>
-            <li><strong>Data lakes</strong> — object storage + open formats (Parquet, Iceberg, Delta)</li>
-            <li><strong>Lakehouse</strong> — lake storage with warehouse-like transactions and SQL</li>
+            <li><strong>App database</strong> — runs the product (create order, update profile)</li>
+            <li><strong>Warehouse</strong> — answers big report questions</li>
+            <li><strong>Lake</strong> — stores lots of files cheaply</li>
+            <li><strong>Lakehouse</strong> — lake storage with stronger table features</li>
           </ul>
-          <h3>Format and table tips</h3>
+          <h3>Beginner tips</h3>
           <ul>
-            <li>Prefer columnar files for analytics; partition on stable, selective keys</li>
-            <li>Use open table formats when you need ACID, time travel, and schema evolution</li>
-            <li>Track <strong>grain</strong> explicitly — one row means one thing, always</li>
-            <li>Budget for storage lifecycle: hot, warm, archive, delete</li>
+            <li>Do not use the live app database as your report database</li>
+            <li>Always know what one row means</li>
+            <li>Delete or archive old raw files on a plan so costs stay low</li>
           </ul>
         </section>
 
         <section class="guide-section guide-reveal" id="modeling">
           <p class="guide-section-kicker">Chapter 09</p>
-          <h2>Data modeling that stays usable</h2>
+          <h2>Organizing tables</h2>
           <p class="guide-lede">
-            <strong>Data modeling</strong> is designing tables so business meaning is clear and queries stay correct. Bad grain and fuzzy keys create silent wrong answers.
+            Organizing tables means designing them so people can trust the numbers. This is often called data modeling.
           </p>
           <dl class="guide-defs">
             <dt>Fact table</dt>
-            <dd>Stores measurable events or transactions (orders, payments, page views) at a declared grain.</dd>
+            <dd>Stores events you can count or sum, like orders or payments.</dd>
             <dt>Dimension table</dt>
-            <dd>Stores descriptive context (customer, product, date) used to slice facts.</dd>
+            <dd>Stores descriptions, like customer details or product names.</dd>
             <dt>Star schema</dt>
-            <dd>A fact table surrounded by dimensions — the most common BI-friendly shape.</dd>
-            <dt>SCD (Slowly Changing Dimension)</dt>
-            <dd>How you handle attribute changes over time. Type 1 overwrites; Type 2 keeps history with effective dates.</dd>
+            <dd>One fact table in the middle, with dimension tables around it. Easy for reports.</dd>
+            <dt>Slowly changing dimension</dt>
+            <dd>How you handle changes over time. Example: a customer changes city — do you overwrite the old city, or keep history?</dd>
           </dl>
-          <h3>Common shapes</h3>
+          <h3>Common layer names</h3>
           <ul>
-            <li><strong>Dimensional (star)</strong> — facts + dimensions for BI; clear grain on facts</li>
-            <li><strong>3NF / normalized</strong> — good for operational stores; heavier for analytics</li>
-            <li><strong>Wide analytics tables</strong> — denormalized for specific dashboards or features</li>
-            <li><strong>Medallion layers</strong> — bronze (raw), silver (cleaned), gold (business marts)</li>
+            <li><strong>Bronze / raw</strong> — original copy</li>
+            <li><strong>Silver / clean</strong> — cleaned and joined</li>
+            <li><strong>Gold / mart</strong> — ready for business questions</li>
           </ul>
-          <h3>Non-negotiables</h3>
+          <h3>Always do these</h3>
           <ol>
-            <li>Document primary keys and grain in the same place as the model</li>
-            <li>Handle late-arriving dimensions and SCD Type 2 when history matters</li>
-            <li>Prefer surrogate keys for warehouse dims; keep natural keys for joins to sources</li>
-            <li>Version breaking schema changes; never silently rename business columns</li>
+            <li>Write down the primary key and grain</li>
+            <li>Do not silently rename important business columns</li>
+            <li>Keep history when the business needs history</li>
+            <li>Make table names easy to understand</li>
           </ol>
         </section>
 
         <section class="guide-section guide-reveal" id="quality">
           <p class="guide-section-kicker">Chapter 10</p>
-          <h2>Quality, orchestration, and ops</h2>
+          <h2>Keeping data correct</h2>
           <p class="guide-lede">
-            Production data work is mostly reliability engineering with SQL.
+            Most of the real job is making sure yesterday’s data arrived, looks right, and can be fixed when it does not.
           </p>
-          <h3>Tests worth running</h3>
+          <h3>Simple checks to run</h3>
           <ul>
-            <li>Not null / unique on keys</li>
-            <li>Accepted values and ranges</li>
-            <li>Referential integrity between facts and dims</li>
-            <li>Volume and freshness anomalies vs. baselines</li>
-            <li>Row-level reconciliation against source samples</li>
+            <li>Important columns are not empty</li>
+            <li>IDs are unique when they should be</li>
+            <li>Row counts look normal compared with last week</li>
+            <li>Data is fresh enough for the report</li>
+            <li>A sample matches the source system</li>
           </ul>
-          <h3>Orchestration checklist</h3>
+          <h3>Running jobs well</h3>
           <ul>
-            <li>Clear dependency graph (no hidden “hope it finished”)</li>
-            <li>Retries with backoff; poison-message strategy for streams</li>
-            <li>Backfills as first-class jobs, not copy-paste scripts</li>
-            <li>SLAs defined per dataset, not per tool</li>
+            <li>Job B should wait for job A</li>
+            <li>Failed jobs should retry carefully</li>
+            <li>You should know how to reload old days</li>
+            <li>Someone should get an alert when a job fails</li>
           </ul>
           <div class="guide-callout">
-            <p><strong>Data contracts</strong> between producers and consumers reduce broken dashboards more than any new warehouse feature.</p>
+            <p><strong>Simple truth:</strong> Clear agreements between teams prevent more broken dashboards than any fancy tool.</p>
           </div>
         </section>
 
         <section class="guide-section guide-reveal" id="tools">
           <p class="guide-section-kicker">Chapter 11</p>
-          <h2>Tool map (pick a stack, go deep)</h2>
+          <h2>Tools (do not memorize all of them)</h2>
           <p class="guide-lede">
-            Tools change; categories stay. Learn one solid path end-to-end before collecting alternatives.
+            Tools change. The job categories stay the same. Pick one path and go deep.
           </p>
           <div class="guide-table-wrap">
             <table class="guide-table">
               <thead>
                 <tr>
-                  <th>Layer</th>
-                  <th>Examples</th>
-                  <th>Learn first</th>
+                  <th>Job step</th>
+                  <th>Example tools</th>
+                  <th>What to learn first</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Ingest</td>
-                  <td>Fivetran, Airbyte, Debezium, custom Python</td>
-                  <td>One managed connector + one handmade API pull</td>
+                  <td>Bring data in</td>
+                  <td>Fivetran, Airbyte, or a Python script</td>
+                  <td>One manual download script + one managed connector</td>
                 </tr>
                 <tr>
-                  <td>Transform</td>
-                  <td>dbt, Spark SQL, SQLMesh</td>
-                  <td>dbt models, tests, and docs</td>
+                  <td>Clean / transform</td>
+                  <td>SQL, dbt, Spark SQL</td>
+                  <td>SQL first, then dbt</td>
                 </tr>
                 <tr>
-                  <td>Orchestrate</td>
+                  <td>Schedule jobs</td>
                   <td>Airflow, Dagster, Prefect, cloud schedulers</td>
-                  <td>DAGs, sensors, backfills</td>
+                  <td>One scheduler and simple dependencies</td>
                 </tr>
                 <tr>
-                  <td>Warehouse / lake</td>
+                  <td>Store for reports</td>
                   <td>BigQuery, Snowflake, Redshift, Databricks</td>
-                  <td>Cost model + partitioning + roles</td>
+                  <td>One warehouse well</td>
                 </tr>
                 <tr>
-                  <td>Observe</td>
-                  <td>Monte Carlo, Elementary, custom metrics</td>
-                  <td>Freshness + volume + schema drift alerts</td>
+                  <td>Watch for problems</td>
+                  <td>Elementary, Monte Carlo, or custom checks</td>
+                  <td>Freshness and row-count alerts</td>
                 </tr>
               </tbody>
             </table>
@@ -709,76 +713,76 @@ ORDER BY 1;</pre>
 
         <section class="guide-section guide-reveal" id="roadmap">
           <p class="guide-section-kicker">Chapter 12</p>
-          <h2>90-day learning roadmap</h2>
+          <h2>90-day plan</h2>
           <p class="guide-lede">
-            Build one vertical slice repeatedly: ingest → model → test → serve → monitor. Below is a concrete week-by-week plan to start working.
+            Follow this plan if you are starting from zero. Keep each step small enough to finish.
           </p>
           <ol class="guide-roadmap">
             <li>
               <p class="guide-roadmap-phase">Days 1–14</p>
-              <h3>Foundations bootcamp</h3>
-              <p>Daily SQL drills (joins + windows). Install Python + Git. Complete one “query a public dataset” notebook or SQL file set. Write definitions of grain, key, and pipeline in your own words.</p>
+              <h3>Learn the basics</h3>
+              <p>Practice SQL every day. Install Python and Git. Use one free dataset. Write the meanings of table, row, key, and pipeline in your own words.</p>
             </li>
             <li>
               <p class="guide-roadmap-phase">Days 15–30</p>
-              <h3>First end-to-end pipeline</h3>
-              <p>Ingest a CSV/API to raw storage, clean it, create 2–3 curated tables, add row-count/null tests, publish a GitHub README with a diagram.</p>
+              <h3>Build your first pipeline</h3>
+              <p>Download raw data, clean it, make 2–3 useful tables, add simple checks, and put the project on GitHub with a clear README.</p>
             </li>
             <li>
               <p class="guide-roadmap-phase">Days 31–60</p>
-              <h3>Pipelines as code</h3>
-              <p>Add dbt (or SQL transforms as code), schedule with cron/Airflow/Dagster, implement incremental loads, write a failure runbook, and practice one backfill.</p>
+              <h3>Make it more real</h3>
+              <p>Schedule the job. Load only new data when you can. Write notes for what to do when it fails. Practice reloading one old day.</p>
             </li>
             <li>
               <p class="guide-roadmap-phase">Days 61–90</p>
-              <h3>Reliability + job readiness</h3>
-              <p>Add freshness alerts, a lineage sketch, cost notes, and a case write-up. Do mock interviews: SQL live + “explain your pipeline.” Apply to junior DE / analytics engineer roles with the project link.</p>
+              <h3>Get job-ready</h3>
+              <p>Add alerts for late data. Draw a simple map of your pipeline. Practice explaining your project out loud. Apply for junior roles with your GitHub link.</p>
             </li>
           </ol>
-          <h3>Weekly habit (keep forever)</h3>
+          <h3>Weekly habit</h3>
           <ul>
-            <li>3 SQL problems</li>
-            <li>1 pipeline improvement (test, docs, speed, or cost)</li>
-            <li>1 short note: what broke and how you fixed it</li>
+            <li>Solve 3 SQL problems</li>
+            <li>Improve your project one time (test, docs, or speed)</li>
+            <li>Write 5 lines about one thing that broke and how you fixed it</li>
           </ul>
         </section>
 
         <section class="guide-section guide-reveal" id="checklist">
           <p class="guide-section-kicker">Chapter 13</p>
-          <h2>Shipping checklist</h2>
+          <h2>Checklist</h2>
           <p class="guide-lede">
-            Use this before calling a pipeline “done,” and before you say you are “ready to work” as a junior data engineer.
+            Use this before you say “my pipeline is done” or “I am ready to apply.”
           </p>
-          <h3>Pipeline done</h3>
+          <h3>Pipeline checklist</h3>
           <ul>
-            <li>Grain, keys, and owners documented</li>
-            <li>Idempotent load path verified with a forced rerun</li>
-            <li>Tests covering nulls, uniqueness, and volume</li>
-            <li>Alerts on freshness and job failure with a named on-call</li>
-            <li>Backfill instructions that someone else can follow</li>
-            <li>Access controls and PII handling reviewed</li>
-            <li>Cost estimate for 10× data volume</li>
+            <li>I wrote what one row means</li>
+            <li>I wrote which column is the unique id</li>
+            <li>Running the job twice does not duplicate rows</li>
+            <li>I check empty values and row counts</li>
+            <li>I know who gets alerted when it fails</li>
+            <li>I wrote how to reload old days</li>
+            <li>I thought about private data (names, emails, phone numbers)</li>
           </ul>
-          <h3>You are ready to start working when</h3>
+          <h3>Ready to start working?</h3>
           <ul>
-            <li>You can write intermediate SQL without panic</li>
-            <li>You have one public project with raw → clean → mart</li>
-            <li>You can explain ETL vs ELT and why you chose one</li>
-            <li>You can describe how you would debug a missing day’s data</li>
-            <li>Your README teaches a stranger to run the project</li>
+            <li>I can write basic-to-medium SQL</li>
+            <li>I have one public project: raw → clean → report table</li>
+            <li>I can explain ETL and ELT in plain words</li>
+            <li>I can explain how I would find a missing day of data</li>
+            <li>A stranger can run my project from the README</li>
           </ul>
 
           <div class="guide-closing">
-            <h2>Keep building</h2>
+            <h2>What to do now</h2>
             <p>
-              Start with definitions, then ship one small trustworthy dataset. Widen scope only after reruns, tests, and docs feel natural.
+              Open the word list, then start Chapter 03. Your only goal this week: finish one tiny pipeline and explain it in simple words.
             </p>
             <div class="guide-closing-actions">
               <a href="#start" class="btn btn-primary" data-cursor="hover">
-                <span class="btn-label">Back to how to start</span>
+                <span class="btn-label">Go to how to start</span>
               </a>
-              <a href="index.html#contact" class="btn btn-ghost" data-cursor="hover">
-                <span class="btn-label">Get in touch</span>
+              <a href="#definitions" class="btn btn-ghost" data-cursor="hover">
+                <span class="btn-label">Open word list</span>
               </a>
             </div>
           </div>
