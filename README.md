@@ -25,6 +25,7 @@ A high-end, animated portfolio site for a creative designer/freelancer.
 - Contact form with success state
 - Fully responsive with mobile menu
 - **Projects showcase** (`#work` on `index.html`) — filterable grid, search, modal case studies, load more
+- **Data Engineering Guide** (`data-engineering-guide.html`) — practical field guide with TOC, chapters, and 90-day roadmap
 
 ## Run locally
 
@@ -35,7 +36,7 @@ cd portfolio
 python3 -m http.server 8080
 ```
 
-Then visit http://localhost:8080 — scroll to **Work** for the full project showcase.
+Then visit http://localhost:8080 — scroll to **Work** for the full project showcase, or open `/data-engineering-guide.html` for the Data Engineering Guide.
 
 ## Customize
 

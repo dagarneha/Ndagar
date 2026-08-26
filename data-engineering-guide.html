@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A practical data engineering guide covering pipelines, modeling, storage, orchestration, and a clear learning path." />
+  <title>Data Engineering Guide — Neha Dagar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body class="guide-page">
+  <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-bar" id="scroll-progress-bar"></span></div>
+
+  <header class="header is-scrolled" data-header>
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="index.html" class="nav-logo" data-cursor="hover">
+        <span class="logo-mark">ND</span>
+        <span class="logo-text">Neha Dagar</span>
+      </a>
+      <ul class="guide-nav-links">
+        <li><a href="#fundamentals">Fundamentals</a></li>
+        <li><a href="#pipelines">Pipelines</a></li>
+        <li><a href="#modeling">Modeling</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+      </ul>
+      <a href="index.html#contact" class="nav-cta btn btn-primary" data-cursor="hover">
+        <span class="btn-label">Let's Talk</span>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="guide-hero" aria-labelledby="guide-brand">
+      <div class="guide-hero-bg" aria-hidden="true">
+        <span class="guide-hero-orb guide-hero-orb--1"></span>
+        <span class="guide-hero-orb guide-hero-orb--2"></span>
+      </div>
+      <div class="guide-hero-inner">
+        <p class="guide-brand" id="guide-brand">
+          <span class="guide-brand-mark" aria-hidden="true">DE</span>
+          Data Engineering Guide
+        </p>
+        <h1 class="guide-hero-title">
+          Build reliable data systems that move, shape, and serve truth at scale.
+        </h1>
+        <p class="guide-hero-lead">
+          A field manual for pipelines, warehouses, modeling, and quality — from first principles to a 90-day practice plan.
+        </p>
+        <div class="guide-hero-actions">
+          <a href="#fundamentals" class="btn btn-primary" data-cursor="hover">
+            <span class="btn-label">Start reading</span>
+          </a>
+          <a href="#roadmap" class="btn btn-ghost" data-cursor="hover">
+            <span class="btn-label">Jump to roadmap</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="guide-shell">
+      <aside class="guide-toc" aria-label="Table of contents">
+        <p class="guide-toc-label">Contents</p>
+        <nav>
+          <ul class="guide-toc-list" id="guide-toc">
+            <li><a href="#fundamentals">What it is</a></li>
+            <li><a href="#lifecycle">Data lifecycle</a></li>
+            <li><a href="#skills">Core skills</a></li>
+            <li><a href="#pipelines">Pipelines</a></li>
+            <li><a href="#storage">Storage &amp; compute</a></li>
+            <li><a href="#modeling">Data modeling</a></li>
+            <li><a href="#quality">Quality &amp; ops</a></li>
+            <li><a href="#tools">Tool map</a></li>
+            <li><a href="#roadmap">90-day roadmap</a></li>
+            <li><a href="#checklist">Checklist</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide-content">
+        <section class="guide-section guide-reveal" id="fundamentals">
+          <p class="guide-section-kicker">Chapter 01</p>
+          <h2>What data engineering is</h2>
+          <p class="guide-lede">
+            Data engineering designs and operates the systems that collect, transform, store, and deliver data so analysts, products, and models can trust what they use.
+          </p>
+          <p>
+            If analytics answers questions and ML predicts outcomes, data engineering makes both possible: correct schemas, timely jobs, durable storage, and clear contracts between producers and consumers.
+          </p>
+          <h3>What you own day to day</h3>
+          <ul>
+            <li><strong>Ingestion</strong> — batch extracts, CDC streams, APIs, files, event buses</li>
+            <li><strong>Transformation</strong> — cleaning, joining, aggregating, enforcing business rules</li>
+            <li><strong>Serving</strong> — warehouses, lakes, feature stores, reverse ETL, APIs</li>
+            <li><strong>Reliability</strong> — SLAs, monitoring, lineage, recovery, cost control</li>
+          </ul>
+          <div class="guide-callout">
+            <p><strong>North star:</strong> Prefer boring, observable pipelines over clever ones. Correctness and recoverability beat novelty.</p>
+          </div>
+        </section>
+
+        <section class="guide-section guide-reveal" id="lifecycle">
+          <p class="guide-section-kicker">Chapter 02</p>
+          <h2>The data lifecycle</h2>
+          <p class="guide-lede">
+            Every dataset travels a path from source to decision. Map that path before you write code.
+          </p>
+          <div class="guide-flow" role="list">
+            <div class="guide-flow-step" role="listitem">
+              <span class="guide-flow-num">1</span>
+              <h3>Source</h3>
+              <p>Apps, SaaS, IoT, logs, partners</p>
+            </div>
+            <div class="guide-flow-step" role="listitem">
+              <span class="guide-flow-num">2</span>
+              <h3>Land</h3>
+              <p>Raw zone / bronze — keep fidelity</p>
+            </div>
+            <div class="guide-flow-step" role="listitem">
+              <span class="guide-flow-num">3</span>
+              <h3>Shape</h3>
+              <p>Clean, model, test — silver/gold</p>
+            </div>
+            <div class="guide-flow-step" role="listitem">
+              <span class="guide-flow-num">4</span>
+              <h3>Serve</h3>
+              <p>BI, apps, ML, activations</p>
+            </div>
+          </div>
+          <h3>Questions to ask at each stage</h3>
+          <ol>
+            <li>Who owns the source of truth, and how often does it change?</li>
+            <li>What latency does the consumer actually need?</li>
+            <li>What happens when yesterday’s job fails — and the day before that?</li>
+            <li>Can you explain a row’s journey (lineage) in under a minute?</li>
+          </ol>
+        </section>
+
+        <section class="guide-section guide-reveal" id="skills">
+          <p class="guide-section-kicker">Chapter 03</p>
+          <h2>Core skills</h2>
+          <p class="guide-lede">
+            Depth in a few fundamentals beats shallow familiarity with every tool logo.
+          </p>
+          <div class="guide-tracks">
+            <div class="guide-track">
+              <div class="guide-track-head">
+                <h3>Foundations</h3>
+                <span class="guide-track-level">Must have</span>
+              </div>
+              <ul>
+                <li><strong>SQL</strong> — joins, window functions, CTEs, performance basics</li>
+                <li><strong>Python</strong> — scripting, typing, packaging, testing</li>
+                <li><strong>Linux &amp; Git</strong> — shells, permissions, PRs, CI</li>
+                <li><strong>Data modeling</strong> — keys, grains, slowly changing dims</li>
+              </ul>
+            </div>
+            <div class="guide-track">
+              <div class="guide-track-head">
+                <h3>Platform</h3>
+                <span class="guide-track-level">Strong next</span>
+              </div>
+              <ul>
+                <li><strong>Cloud storage</strong> — S3/GCS/Azure Blob patterns</li>
+                <li><strong>Warehouses</strong> — BigQuery, Snowflake, Redshift, or Databricks SQL</li>
+                <li><strong>Orchestration</strong> — Airflow, Dagster, Prefect, or cloud schedulers</li>
+                <li><strong>Containers</strong> — Docker for reproducible jobs</li>
+              </ul>
+            </div>
+            <div class="guide-track">
+              <div class="guide-track-head">
+                <h3>Scale &amp; streams</h3>
+                <span class="guide-track-level">When needed</span>
+              </div>
+              <ul>
+                <li><strong>Spark / Flink</strong> — large batch and stream processing</li>
+                <li><strong>Kafka / PubSub</strong> — event backbones and CDC</li>
+                <li><strong>dbt</strong> — SQL transforms, tests, docs as code</li>
+                <li><strong>Observability</strong> — metrics, alerts, data contracts</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="guide-section guide-reveal" id="pipelines">
+          <p class="guide-section-kicker">Chapter 04</p>
+          <h2>Pipelines: ETL, ELT, and streams</h2>
+          <p class="guide-lede">
+            A pipeline is a contract: inputs, transforms, outputs, schedule, and failure behavior.
+          </p>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Pattern</th>
+                  <th>When it fits</th>
+                  <th>Watch-outs</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>ETL</strong></td>
+                  <td>Transform before load; limited warehouse compute; sensitive cleaning at edge</td>
+                  <td>Harder to reprocess; logic lives outside the warehouse</td>
+                </tr>
+                <tr>
+                  <td><strong>ELT</strong></td>
+                  <td>Modern warehouses; keep raw landings; transform in SQL/dbt</td>
+                  <td>Cost spikes; need discipline on raw retention and tests</td>
+                </tr>
+                <tr>
+                  <td><strong>Streaming</strong></td>
+                  <td>Sub-minute freshness; event-driven products; CDC</td>
+                  <td>Ordering, exactly-once, late data, ops complexity</td>
+                </tr>
+                <tr>
+                  <td><strong>Micro-batch</strong></td>
+                  <td>Near-real-time without full stream ops</td>
+                  <td>Still need idempotency and watermark strategy</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Design rules that save weekends</h3>
+          <ul>
+            <li><strong>Idempotent writes</strong> — rerunning a day should not duplicate rows</li>
+            <li><strong>Incremental by default</strong> — full reloads are the exception</li>
+            <li><strong>Separate raw from curated</strong> — never mutate the landing zone</li>
+            <li><strong>Fail loud, recover clear</strong> — alerts with runbook links beat silent drift</li>
+          </ul>
+        </section>
+
+        <section class="guide-section guide-reveal" id="storage">
+          <p class="guide-section-kicker">Chapter 05</p>
+          <h2>Storage and compute</h2>
+          <p class="guide-lede">
+            Choose systems by access pattern: transactional apps, analytical scans, or mixed lakehouse workloads.
+          </p>
+          <h3>Quick mental model</h3>
+          <ul>
+            <li><strong>OLTP databases</strong> — row-oriented, transactional, source of operational truth</li>
+            <li><strong>Data warehouses</strong> — columnar, SQL analytics, governed marts</li>
+            <li><strong>Data lakes</strong> — object storage + open formats (Parquet, Iceberg, Delta)</li>
+            <li><strong>Lakehouse</strong> — lake storage with warehouse-like transactions and SQL</li>
+          </ul>
+          <h3>Format and table tips</h3>
+          <ul>
+            <li>Prefer columnar files for analytics; partition on stable, selective keys</li>
+            <li>Use open table formats when you need ACID, time travel, and schema evolution</li>
+            <li>Track <strong>grain</strong> explicitly — one row means one thing, always</li>
+            <li>Budget for storage lifecycle: hot, warm, archive, delete</li>
+          </ul>
+        </section>
+
+        <section class="guide-section guide-reveal" id="modeling">
+          <p class="guide-section-kicker">Chapter 06</p>
+          <h2>Data modeling that stays usable</h2>
+          <p class="guide-lede">
+            Models are how teams share meaning. Bad grain and fuzzy keys create silent wrong answers.
+          </p>
+          <h3>Common shapes</h3>
+          <ul>
+            <li><strong>Dimensional (star)</strong> — facts + dimensions for BI; clear grain on facts</li>
+            <li><strong>3NF / normalized</strong> — good for operational stores; heavier for analytics</li>
+            <li><strong>Wide analytics tables</strong> — denormalized for specific dashboards or features</li>
+            <li><strong>Medallion layers</strong> — bronze (raw), silver (cleaned), gold (business marts)</li>
+          </ul>
+          <h3>Non-negotiables</h3>
+          <ol>
+            <li>Document primary keys and grain in the same place as the model</li>
+            <li>Handle late-arriving dimensions and SCD Type 2 when history matters</li>
+            <li>Prefer surrogate keys for warehouse dims; keep natural keys for joins to sources</li>
+            <li>Version breaking schema changes; never silently rename business columns</li>
+          </ol>
+        </section>
+
+        <section class="guide-section guide-reveal" id="quality">
+          <p class="guide-section-kicker">Chapter 07</p>
+          <h2>Quality, orchestration, and ops</h2>
+          <p class="guide-lede">
+            Production data work is mostly reliability engineering with SQL.
+          </p>
+          <h3>Tests worth running</h3>
+          <ul>
+            <li>Not null / unique on keys</li>
+            <li>Accepted values and ranges</li>
+            <li>Referential integrity between facts and dims</li>
+            <li>Volume and freshness anomalies vs. baselines</li>
+            <li>Row-level reconciliation against source samples</li>
+          </ul>
+          <h3>Orchestration checklist</h3>
+          <ul>
+            <li>Clear dependency graph (no hidden “hope it finished”)</li>
+            <li>Retries with backoff; poison-message strategy for streams</li>
+            <li>Backfills as first-class jobs, not copy-paste scripts</li>
+            <li>SLAs defined per dataset, not per tool</li>
+          </ul>
+          <div class="guide-callout">
+            <p><strong>Data contracts</strong> between producers and consumers reduce broken dashboards more than any new warehouse feature.</p>
+          </div>
+        </section>
+
+        <section class="guide-section guide-reveal" id="tools">
+          <p class="guide-section-kicker">Chapter 08</p>
+          <h2>Tool map (pick a stack, go deep)</h2>
+          <p class="guide-lede">
+            Tools change; categories stay. Learn one solid path end-to-end before collecting alternatives.
+          </p>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Layer</th>
+                  <th>Examples</th>
+                  <th>Learn first</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Ingest</td>
+                  <td>Fivetran, Airbyte, Debezium, custom Python</td>
+                  <td>One managed connector + one handmade API pull</td>
+                </tr>
+                <tr>
+                  <td>Transform</td>
+                  <td>dbt, Spark SQL, SQLMesh</td>
+                  <td>dbt models, tests, and docs</td>
+                </tr>
+                <tr>
+                  <td>Orchestrate</td>
+                  <td>Airflow, Dagster, Prefect, cloud schedulers</td>
+                  <td>DAGs, sensors, backfills</td>
+                </tr>
+                <tr>
+                  <td>Warehouse / lake</td>
+                  <td>BigQuery, Snowflake, Redshift, Databricks</td>
+                  <td>Cost model + partitioning + roles</td>
+                </tr>
+                <tr>
+                  <td>Observe</td>
+                  <td>Monte Carlo, Elementary, custom metrics</td>
+                  <td>Freshness + volume + schema drift alerts</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="guide-section guide-reveal" id="roadmap">
+          <p class="guide-section-kicker">Chapter 09</p>
+          <h2>90-day learning roadmap</h2>
+          <p class="guide-lede">
+            Build one vertical slice repeatedly: ingest → model → test → serve → monitor.
+          </p>
+          <ol class="guide-roadmap">
+            <li>
+              <p class="guide-roadmap-phase">Days 1–30</p>
+              <h3>SQL + one warehouse project</h3>
+              <p>Master joins and windows. Load a public dataset into a warehouse. Publish 3 marts with documented grain and basic tests.</p>
+            </li>
+            <li>
+              <p class="guide-roadmap-phase">Days 31–60</p>
+              <h3>Pipelines as code</h3>
+              <p>Add dbt (or equivalent), schedule with an orchestrator, implement incremental models, and write a failure runbook.</p>
+            </li>
+            <li>
+              <p class="guide-roadmap-phase">Days 61–90</p>
+              <h3>Reliability and storytelling</h3>
+              <p>Add freshness alerts, a simple lineage diagram, cost notes, and a short case write-up of tradeoffs you made.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="guide-section guide-reveal" id="checklist">
+          <p class="guide-section-kicker">Chapter 10</p>
+          <h2>Shipping checklist</h2>
+          <p class="guide-lede">
+            Use this before calling a pipeline “done.”
+          </p>
+          <ul>
+            <li>Grain, keys, and owners documented</li>
+            <li>Idempotent load path verified with a forced rerun</li>
+            <li>Tests covering nulls, uniqueness, and volume</li>
+            <li>Alerts on freshness and job failure with a named on-call</li>
+            <li>Backfill instructions that someone else can follow</li>
+            <li>Access controls and PII handling reviewed</li>
+            <li>Cost estimate for 10× data volume</li>
+          </ul>
+
+          <div class="guide-closing">
+            <h2>Keep building</h2>
+            <p>
+              Data engineering rewards people who ship small, correct systems and then harden them. Start with one trustworthy dataset — then widen the surface.
+            </p>
+            <div class="guide-closing-actions">
+              <a href="index.html#work" class="btn btn-primary" data-cursor="hover">
+                <span class="btn-label">View portfolio</span>
+              </a>
+              <a href="index.html#contact" class="btn btn-ghost" data-cursor="hover">
+                <span class="btn-label">Get in touch</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">Neha Dagar</a>
+        <p class="footer-copy">© 2026 Neha Dagar · Data Engineering Guide</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html" class="footer-link">Portfolio</a>
+        <a href="#fundamentals" class="footer-link">Guide</a>
+        <a href="index.html#contact" class="footer-link">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const bar = document.getElementById("scroll-progress-bar");
+      const tocLinks = [...document.querySelectorAll("#guide-toc a")];
+      const sections = tocLinks
+        .map((a) => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
+
+      function onScroll() {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const p = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+        if (bar) bar.style.width = p + "%";
+
+        let current = sections[0];
+        const y = window.scrollY + 120;
+        for (const section of sections) {
+          if (section.offsetTop <= y) current = section;
+        }
+        tocLinks.forEach((link) => {
+          link.classList.toggle(
+            "is-active",
+            current && link.getAttribute("href") === "#" + current.id
+          );
+        });
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      const reveals = document.querySelectorAll(".guide-reveal");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+        );
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add("is-visible"));
+      }
+    })();
+  </script>
+</body>
+</html>
