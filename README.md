@@ -26,12 +26,17 @@ A high-end, animated portfolio site for a creative designer/freelancer.
 - Fully responsive with mobile menu
 - **Projects showcase** (`#work` on `index.html`) — filterable grid, search, modal case studies, load more
 
+## Extra demos
+
+- [`projects/dark-editorial/`](projects/dark-editorial/) — alternate dark editorial portfolio
+- [`projects/netflix-ui/`](projects/netflix-ui/) — Netflix UI practice clone (uses uploaded N logo)
+- Index: [`more-projects.html`](more-projects.html)
+
 ## Run locally
 
 Open `index.html` in a browser, or serve the folder:
 
 ```bash
-cd portfolio
 python3 -m http.server 8080
 ```
 

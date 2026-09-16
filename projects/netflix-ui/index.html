@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Netflix UI practice clone — portfolio showcase project." />
+  <title>Netflix UI — Practice Clone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#rows">Skip to titles</a>
+
+  <header class="top-bar" data-top-bar>
+    <div class="top-bar-inner">
+      <a class="brand" href="index.html" aria-label="Netflix home">
+        <img class="brand-logo" src="netflix-logo.png" width="150" height="150" alt="Netflix" />
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="#" class="is-active">Home</a>
+        <a href="#">TV Shows</a>
+        <a href="#">Movies</a>
+        <a href="#">New &amp; Popular</a>
+        <a href="#">My List</a>
+      </nav>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" aria-label="Search" data-search-toggle>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+          </svg>
+        </button>
+        <span class="profile-chip" aria-hidden="true">N</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Featured title">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-fade" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="hero-kicker">Portfolio practice · UI clone</p>
+        <h1 class="hero-title">Night Circuit</h1>
+        <p class="hero-desc">
+          A neon-soaked thriller about a designer who reverse-engineers a streaming empire —
+          built here as a static Netflix-style layout for portfolio practice.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-play">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+            Play
+          </button>
+          <button type="button" class="btn btn-info">More Info</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="rows" id="rows" aria-label="Browse rows">
+      <div class="row" data-row>
+        <h2 class="row-title">Trending Now</h2>
+        <div class="row-track-wrap">
+          <button type="button" class="row-arrow row-arrow--prev" aria-label="Scroll left" data-prev>‹</button>
+          <div class="row-track" data-track></div>
+          <button type="button" class="row-arrow row-arrow--next" aria-label="Scroll right" data-next>›</button>
+        </div>
+      </div>
+
+      <div class="row" data-row>
+        <h2 class="row-title">Because You Watched Design Docs</h2>
+        <div class="row-track-wrap">
+          <button type="button" class="row-arrow row-arrow--prev" aria-label="Scroll left" data-prev>‹</button>
+          <div class="row-track" data-track></div>
+          <button type="button" class="row-arrow row-arrow--next" aria-label="Scroll right" data-next>›</button>
+        </div>
+      </div>
+
+      <div class="row" data-row>
+        <h2 class="row-title">Top Picks for You</h2>
+        <div class="row-track-wrap">
+          <button type="button" class="row-arrow row-arrow--prev" aria-label="Scroll left" data-prev>‹</button>
+          <div class="row-track" data-track></div>
+          <button type="button" class="row-arrow row-arrow--next" aria-label="Scroll right" data-next>›</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Unofficial Netflix UI practice clone for portfolio use. Not affiliated with Netflix.</p>
+    <p><a href="../../index.html">← Back to portfolio</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
